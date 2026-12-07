@@ -260,6 +260,22 @@
   @media (max-width:860px){.pin-grid{grid-template-columns:1fr;gap:22px;text-align:center}.pin-grid h2{order:2;max-width:none;margin-inline:auto;position:relative;z-index:4}.pin .stage{order:1}.phone{width:min(170px,44vw);border-radius:26px;border-width:4px}.phone .ui{font-size:.6rem;padding:10px}.silh{width:min(340px,110vw);bottom:-24%;transform:translateX(-66%)}.thumb-swipe.go{transform:translate(-50%,-90px)}.phone .wa-pop{font-size:.62rem;padding:7px 8px;gap:6px}.phone .wa-pop i{width:22px;height:22px}.phone .wa-pop svg{width:13px;height:13px}}
   @media (max-width:600px){.wall{grid-template-columns:repeat(4,1fr);opacity:.45}.get .thumb{display:none}}
 
+  /* carousels (ejemplos de carruseles) */
+  .cars{display:flex;gap:clamp(14px,2.4vw,28px);justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .car{width:min(340px,100%);flex:0 1 340px;min-width:0}
+  .car .frame{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111}
+  .car .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .car .track::-webkit-scrollbar{display:none}
+  .car .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+  .car .arr{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+  .car .arr.l{left:10px}.car .arr.r{right:10px}
+  .car .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:5px;justify-content:center;pointer-events:none}
+  .car .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .car .dots i.on{background:#fff}
+  .car .cap{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.78rem;color:var(--ink2)}
+  .car .cap b{font-weight:800;color:var(--ink)}
+  .car .cap span{font-family:var(--serif);font-style:italic;color:var(--ink3)}
+
   /* reveal */
   .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .js .rv.in{opacity:1;transform:none}
@@ -417,7 +433,15 @@
       <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="edit-1"></video><div class="ph"><span class="k">04</span><span class="t">Ciencia Consciencia</span></div></div>
       <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="edit-5"></video><div class="ph"><span class="k">05</span><span class="t">Detrás del negocio</span></div></div>
       <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="edit-6"></video><div class="ph"><span class="k">06</span><span class="t">Testimonio</span></div></div>
+    </div>
     <div class="strip-nav"><button type="button" data-strip="strip-edit" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-strip="strip-edit" data-dir="1" aria-label="Siguiente">→</button></div>
+    <div class="wrap">
+      <div class="head rv" style="margin-top:48px"><div><p class="lab">Y los carruseles</p><h2 style="margin-top:10px">Así son los <em>2 carruseles.</em></h2></div><small>Bioksan · diseño básico</small></div>
+      <div class="cars rv">
+        <div class="car" id="car-capilex"><div class="frame"><div class="track"><img src="car-bioksan-1.jpg" alt="Capilex, diapositiva 1" loading="lazy"><img src="car-bioksan-2.jpg" alt="Capilex, diapositiva 2" loading="lazy"><img src="car-bioksan-3.jpg" alt="Capilex, diapositiva 3" loading="lazy"></div><button type="button" class="arr l" aria-label="Anterior">←</button><button type="button" class="arr r" aria-label="Siguiente">→</button><div class="dots"><i class="on"></i><i></i><i></i></div></div><div class="cap"><b>Capilex</b><span>desliza →</span></div></div>
+        <div class="car" id="car-artiok"><div class="frame"><div class="track"><img src="car-bioksan-4.jpg" alt="Artiok, diapositiva 1" loading="lazy"><img src="car-bioksan-5.jpg" alt="Artiok, diapositiva 2" loading="lazy"><img src="car-bioksan-6.jpg" alt="Artiok, diapositiva 3" loading="lazy"></div><button type="button" class="arr l" aria-label="Anterior">←</button><button type="button" class="arr r" aria-label="Siguiente">→</button><div class="dots"><i class="on"></i><i></i><i></i></div></div><div class="cap"><b>Artiok</b><span>desliza →</span></div></div>
+      </div>
+    </div>
     <div class="wrap"><div class="nope"><span>Sin grabación por nosotros</span><span>Sin publicación por ti</span><span>Sin gestión de anuncios</span></div></div>
   </section>
 
@@ -485,11 +509,17 @@
       <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-1"></video><div class="ph"><span class="k">01</span><span class="t">Nexo · anuncio</span></div></div>
       <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-2"></video><div class="ph"><span class="k">02</span><span class="t">OpoSwim · orgánico</span></div></div>
       <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-3"></video><div class="ph"><span class="k">03</span><span class="t">Bioksan · producto</span></div></div>
-      <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-4"></video><div class="ph"><span class="k">04</span><span class="t">Producto y local</span></div></div>
-      <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-5"></video><div class="ph"><span class="k">05</span><span class="t">Testimonio</span></div></div>
+      <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-4"></video><div class="ph"><span class="k">04</span><span class="t">Tablero · visión de venta</span></div></div>
+      <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-5"></video><div class="ph"><span class="k">05</span><span class="t">Manifiéstalo · anuncio</span></div></div>
       <div class="slot"><video playsinline muted loop controls preload="metadata" data-slot="premium-6"></video><div class="ph"><span class="k">06</span><span class="t">Serie</span></div></div>
     </div>
     <div class="strip-nav"><button type="button" data-strip="strip-prem" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-strip="strip-prem" data-dir="1" aria-label="Siguiente">→</button></div>
+    <div class="wrap">
+      <div class="head rv" style="margin-top:48px"><div><p class="lab">Y los carruseles</p><h2 style="margin-top:10px">Diseñados <em>a medida.</em></h2></div><small>Nexo Sport Club · HYROX</small></div>
+      <div class="cars rv">
+        <div class="car" id="car-hyrox"><div class="frame"><div class="track"><img src="car-hyrox-1.jpg" alt="4 cosas que no sabías de HYROX, diapositiva 1" loading="lazy"><img src="car-hyrox-2.jpg" alt="4 cosas que no sabías de HYROX, diapositiva 2" loading="lazy"><img src="car-hyrox-3.jpg" alt="4 cosas que no sabías de HYROX, diapositiva 3" loading="lazy"><img src="car-hyrox-4.jpg" alt="4 cosas que no sabías de HYROX, diapositiva 4" loading="lazy"><img src="car-hyrox-5.jpg" alt="4 cosas que no sabías de HYROX, diapositiva 5" loading="lazy"><img src="car-hyrox-6.jpg" alt="4 cosas que no sabías de HYROX, diapositiva 6" loading="lazy"></div><button type="button" class="arr l" aria-label="Anterior">←</button><button type="button" class="arr r" aria-label="Siguiente">→</button><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="cap"><b>4 cosas que no sabías de HYROX</b><span>6 diapositivas · desliza →</span></div></div>
+      </div>
+    </div>
   </section>
 
   <section class="scene price-scene">
@@ -577,7 +607,7 @@
     "edit-1": {src: "full-edit-1.mp4", poster: "edit-1.jpg"}, "edit-2": {src: "full-edit-2.mp4", poster: "edit-2.jpg"}, "edit-3": {src: "full-edit-3.mp4", poster: "edit-3.jpg"},
     "edit-4": {src: "full-edit-4.mp4", poster: "edit-4.jpg"}, "edit-5": {src: "", poster: ""}, "edit-6": {src: "", poster: ""},
     "premium-1": {src: "full-premium-1.mp4", poster: "premium-1.jpg"}, "premium-2": {src: "full-premium-2.mp4", poster: "premium-2.jpg"}, "premium-3": {src: "full-premium-3.mp4", poster: "premium-3.jpg"},
-    "premium-4": {src: "", poster: ""}, "premium-5": {src: "", poster: ""}, "premium-6": {src: "", poster: ""}
+    "premium-4": {src: "full-premium-4.mp4", poster: "premium-4.jpg"}, "premium-5": {src: "full-premium-5.mp4", poster: "premium-5.jpg"}, "premium-6": {src: "", poster: ""}
   };
   document.querySelectorAll('.strip').forEach(strip => {
     const slots = [...strip.querySelectorAll('.slot')];
@@ -612,6 +642,16 @@
   const cols = [...document.querySelectorAll('#wall .col')];
   const phone = document.getElementById('phone'), waPop = document.getElementById('wa-pop'), zoom = document.getElementById('zoom'), feed = document.getElementById('feed'), silh = document.getElementById('silh'), swipe = document.getElementById('swipe');
   let feedIdx = -1;
+
+
+  // ====== carruseles de ejemplo ======
+  document.querySelectorAll('.car').forEach(c => {
+    const tr = c.querySelector('.track'), dots = [...c.querySelectorAll('.dots i')];
+    const go = d => tr.scrollBy({left: tr.clientWidth * d, behavior: 'smooth'});
+    c.querySelector('.arr.l').addEventListener('click', () => go(-1));
+    c.querySelector('.arr.r').addEventListener('click', () => go(1));
+    tr.addEventListener('scroll', () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); dots.forEach((d, j) => d.classList.toggle('on', j === i)); }, {passive: true});
+  });
 
   // ====== reveal ======
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .18, rootMargin: '0px 0px -8% 0px'});

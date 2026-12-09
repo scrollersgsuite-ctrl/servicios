@@ -272,7 +272,7 @@
 
   /* comparativa antes/después */
   .cmp{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-  .cmp .vid{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:580/576}
+  .cmp .vid{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:1200/1080}
   .cmp .vid video{width:100%;height:100%;display:block;object-fit:contain}
   .cmp .vid .tag{position:absolute;left:14px;bottom:14px;z-index:2;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;pointer-events:none}
   .cmp .txt{text-align:left}
@@ -282,7 +282,7 @@
   .cmp .legend span{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--ink2)}
   .cmp .legend i{width:10px;height:10px;border-radius:50%;background:var(--ink3)}
   .cmp .legend .r i{background:var(--red)}
-  @media (max-width:860px){.cmp{grid-template-columns:1fr}.cmp .vid{max-width:520px;margin:0 auto;width:100%}.cmp .txt{text-align:center}.cmp .txt p{margin-inline:auto}.cmp .legend{justify-content:center}}
+  @media (max-width:860px){.cmp{grid-template-columns:1fr}.cmp .vid{width:100%}.cmp .txt{text-align:center}.cmp .txt p{margin-inline:auto}.cmp .legend{justify-content:center}}
   /* carousels (ejemplos de carruseles) */
   .cars{display:flex;gap:clamp(14px,2.4vw,28px);justify-content:center;flex-wrap:wrap;margin-top:28px}
   .car{width:min(340px,100%);flex:0 1 340px;min-width:0}
@@ -427,7 +427,7 @@ fbq('init','941968292032611');fbq('track','PageView');
   <section class="scene" style="min-height:0" id="comparativa">
     <div class="wrap">
       <div class="cmp">
-        <div class="vid rv"><span class="tag">Mismo vídeo · antes y después</span><video src="comparativa.mp4" poster="comparativa.jpg" muted autoplay loop playsinline controls preload="metadata" aria-label="Comparativa: solo grabación frente a editado con Scrollers Edit"></video></div>
+        <div class="vid rv"><video src="comparativa.mp4" poster="comparativa.jpg" muted autoplay loop playsinline controls preload="metadata" aria-label="Comparativa: solo grabación frente a editado con Scrollers Edit"></video></div>
         <div class="txt rv d1">
           <p class="lab">Así se nota</p>
           <h2>Tú grabas esto. <em>Nosotros entregamos esto.</em></h2>

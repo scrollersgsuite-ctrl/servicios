@@ -105,7 +105,10 @@
   .chap{position:relative;overflow:hidden}
   .chap .big{font-size:clamp(5.5rem,24vw,22rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(244,244,242,.22);display:block}
   .chap.edit .big{-webkit-text-stroke-color:rgba(255,45,74,.55)}
-  .chap.prem .big{font-size:clamp(3.4rem,17.5vw,22rem)}
+  .chap.prem .big{font-size:clamp(3rem,14vw,14rem);color:var(--ink2)}
+  .prem-compact .get b{font-size:clamp(3.2rem,9vw,7rem)}
+  .prem-compact .get b.sm{font-size:clamp(2rem,5vw,3.6rem)}
+  .prem-compact .get{padding-block:clamp(28px,5vh,56px)}
   .chap .num{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.8rem);color:var(--ink2);display:block;margin-bottom:18px}
   .chap .tag{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:10px 18px;border:1px solid var(--line2);border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .chap .tag i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 1.6s infinite}
@@ -198,9 +201,11 @@
   footer a{text-decoration:none}
 
   /* mobile bar */
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:8px;padding:10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom,0px)) var(--gutter);background:linear-gradient(0deg,rgba(6,6,6,.96),rgba(6,6,6,.85));backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-  .mbar .btn{flex:1;justify-content:center;padding:13px 10px;font-size:.78rem;text-align:center;line-height:1.15}
-  .mbar .btn-wa{flex:1.5}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;gap:10px;padding:10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom,0px)) var(--gutter);background:linear-gradient(0deg,rgba(6,6,6,.96),rgba(6,6,6,.85));backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mbar .btn{flex:0 1 auto;justify-content:center;padding:13px 22px;font-size:.9rem;text-align:center;line-height:1.15;white-space:nowrap}
+  .mbar .btn.sec{background:rgba(37,211,102,.16);color:var(--wa);border-color:rgba(37,211,102,.4)}
+  .mbar .btn.sec:hover{background:rgba(37,211,102,.26)}
+  @media (max-width:600px){.mbar .btn{flex:1;padding:13px 10px;font-size:.8rem;white-space:normal}.mbar .btn-wa:first-child{flex:1.35}}
 
   /* ===== multimedia layer ===== */
   video.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -306,7 +311,6 @@
     .get b{font-size:clamp(4rem,24vw,6rem)}
     .grid6{grid-template-columns:1fr}
     .cell{min-height:0}
-    .mbar{display:flex}
     .nav .btn span.hide{display:none}
     .nav .btn{padding:10px 14px}
     .hire .cta .btn,.final .cta .btn{width:100%;justify-content:center}
@@ -344,8 +348,8 @@
       <h1 style="margin-top:22px"><span class="a">Convertimos</span><span class="b">Visualizaciones</span><span class="c"><em>en</em> clientes.</span></h1>
       <p class="sub">Vídeo para que quien te ve, te escriba.</p>
       <div class="cta">
-        <a class="btn btn-ghost" href="#edit">Edit · 440 € · 5 plazas</a>
-        <a class="btn btn-ghost" href="#premium">Premium · desde 1.200 €</a>
+        <a class="btn btn-wa" href="#edit">Scrollers Edit · 440 € · 5 plazas</a>
+        <a class="btn btn-ghost" href="#premium" style="opacity:.75">Ver Premium (para comparar)</a>
       </div>
     </div>
     <div class="hint" aria-hidden="true"><span>Desliza</span><i></i></div>
@@ -466,21 +470,21 @@
     <div class="wrap">
       <span class="num rv">Capítulo dos</span>
       <h2 class="big rv d1">Premium</h2>
-      <span class="tag rv d2">Lo hacemos todo nosotros</span>
-      <p class="line rv d3">Rodaje con equipo en tu negocio, edición, publicación y anuncios.</p>
+      <span class="tag rv d2">Para que compares · lo hacemos todo nosotros</span>
+      <p class="line rv d3">Rodaje con equipo en tu negocio, edición, contenido listo para publicar y anuncios.</p>
     </div>
   </section>
 
   <section class="scene one">
-    <div class="wrap"><h2 class="rv">Vamos, grabamos, <em>lo ponemos a vender.</em></h2></div>
+    <div class="wrap"><h2 class="rv">Premium es el servicio completo. <em>Edit te da la misma edición por 440 €.</em></h2></div>
   </section>
 
   <section class="scene" style="min-height:0">
     <div class="wrap">
       <p class="lab rv" style="margin-bottom:28px">Lo que te llevas cada mes</p>
-      <div class="gets">
-        <div class="get rv"><b>8</b><div><div class="h">Piezas al mes</div><p class="d">Grabadas con equipo en tu negocio. Dos publicaciones a la semana.</p></div><img class="thumb" src="premium-1.jpg" alt=""></div>
-        <div class="get rv"><b>1</b><div><div class="h">Rodaje mensual</div><p class="d">Cámara, luz, sonido y dirección. Una mañana al mes.</p></div><img class="thumb" src="premium-3.jpg" alt=""></div>
+      <div class="gets prem-compact">
+        <div class="get rv"><b>8</b><div><div class="h">Piezas al mes</div><p class="d">Grabadas con equipo y editadas por nosotros. Te las entregamos listas para publicar, dos a la semana.</p></div><img class="thumb" src="premium-1.jpg" alt=""></div>
+        <div class="get rv"><b>1</b><div><div class="h">Rodaje trimestral*</div><p class="d">Cámara, luz, sonido y dirección en tu negocio. Grabamos el contenido de tres meses en un solo rodaje.</p></div><img class="thumb" src="premium-3.jpg" alt=""></div>
         <div class="get rv"><b class="sm red">Ads</b><div><div class="h">Anuncios gestionados</div><p class="d">Meta Ads de principio a fin, con los contactos llegando a tu WhatsApp. Inversión aparte, en tu cuenta.</p></div></div>
         <div class="get rv"><b class="sm">Informe</b><div><div class="h">Estrategia y resultados</div><p class="d">Qué contar, a quién, y qué ha pasado cada mes.</p></div></div>
       </div>
@@ -492,13 +496,13 @@
       <div class="steps">
         <div class="left rv">
           <p class="lab">Cómo funciona</p>
-          <h2 style="margin-top:14px">Tú solo tienes <em>que estar.</em></h2>
-          <p>Una llamada, un rodaje al mes y un informe a fin de mes.</p>
+          <h2 style="margin-top:14px">Tú conoces tu negocio. <em>Nosotros sabemos comunicarlo.</em></h2>
+          <p>Una llamada, un rodaje al trimestre y un informe a fin de mes.</p>
         </div>
         <div>
-          <div class="step rv"><b>1</b><div><div class="h">Nos escribes</div><p class="d">Una llamada corta y fijamos el primer rodaje.</p></div></div>
-          <div class="step rv"><b>2</b><div><div class="h">Rodamos en tu negocio</div><p class="d">Con los guiones ya escritos.</p></div></div>
-          <div class="step rv"><b>3</b><div><div class="h">Publicamos y anunciamos</div><p class="d">Dos piezas a la semana, campañas activas, informe a fin de mes.</p></div></div>
+          <div class="step rv"><b>1</b><div><div class="h">Nos escribes</div><p class="d">Una llamada corta y empezamos la preproducción, con fechas para todo el proceso.</p></div></div>
+          <div class="step rv"><b>2</b><div><div class="h">Rodamos en tu negocio</div><p class="d">Un rodaje al trimestre, con los guiones ya escritos. Nos desplazamos a cualquier punto de España.</p></div></div>
+          <div class="step rv"><b>3</b><div><div class="h">Te entregamos y anunciamos</div><p class="d">Dos piezas a la semana listas para publicar en tus redes, campañas activas e informe a fin de mes.</p></div></div>
         </div>
       </div>
     </div>
@@ -526,11 +530,14 @@
   <section class="scene price-scene">
     <div class="wrap">
       <div class="pcard prem rv">
+        <span class="seats" style="background:rgba(255,255,255,.08);color:var(--ink2)">Comparativa</span>
         <span class="from">desde</span>
         <span class="amt">1.200 €</span>
-        <p class="fine">/ mes + IVA · 8 piezas · 2 publicaciones a la semana · anuncios gestionados · Las Palmas, Granada y Barcelona</p>
+        <p class="fine">/ mes + IVA · 8 piezas al mes listas para publicar · 1 rodaje trimestral* · anuncios gestionados</p>
+        <p class="fine" style="font-size:.78rem;color:var(--ink3);margin-top:8px">* Nos desplazamos a cualquier punto de España. Gastos de producción del rodaje aparte.</p>
         <a class="btn btn-wa" href="https://wa.me/34686096702?text=Hola%2C%20estoy%20interesado%20en%20contratar%20el%20servicio%20de%20edici%C3%B3n%20avanzado%20(Premium)%20de%20Scrollers" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Quiero Premium <span class="tap">👆</span></a>
         <p class="hint">Se abre WhatsApp con el mensaje escrito. Solo envíalo.</p>
+        <p class="hint" style="margin-top:18px;color:var(--ink2)">¿Te sobra el rodaje y los anuncios? <a href="#edit" style="color:var(--red);font-weight:700">Edit te da la misma edición profesional por 440 € →</a></p>
       </div>
     </div>
   </section>
@@ -548,7 +555,7 @@
         <div class="cell" data-edit="4 reels + 2 carruseles" data-premium="8 piezas al mes + anuncios"><span class="q">Contenido</span><span class="a"></span></div>
         <div class="cell" data-edit="Tú, con el móvil. Los guiones te los da nuestra plataforma con IA" data-premium="Nosotros, en tu negocio, con equipo"><span class="q">Quién graba</span><span class="a"></span></div>
         <div class="cell" data-edit="Profesional" data-premium="Profesional"><span class="q">Edición</span><span class="a"></span></div>
-        <div class="cell" data-edit="Entrega en 5 días hábiles · publicas tú" data-premium="2 a la semana · publicamos nosotros"><span class="q">Publicaciones</span><span class="a"></span></div>
+        <div class="cell" data-edit="Entrega en 5 días hábiles · publicas tú" data-premium="2 a la semana · te las entregamos listas"><span class="q">Publicaciones</span><span class="a"></span></div>
         <div class="cell" data-edit="No · te damos las piezas listas" data-premium="Sí · gestionadas, con informe mensual" data-off-edit="1"><span class="q">Anuncios</span><span class="a"></span></div>
         <div class="cell" data-edit="440 € + IVA (antes 540 €) · 5 plazas" data-premium="desde 1.200 €/mes + IVA"><span class="q">Precio</span><span class="a"></span></div>
       </div>
@@ -565,7 +572,7 @@
         <div>
           <div class="step rv"><b>1</b><div><div class="h">Pulsa un botón verde</div><p class="d">Se abre WhatsApp con el mensaje ya redactado.</p><span class="chip wa"><svg class="wa-ico" style="width:16px;height:16px"><use href="#wa"/></svg> Quiero Edit / Premium 👆</span></div></div>
           <div class="step rv"><b>2</b><div><div class="h">Envía el mensaje</div><p class="d">Añade tu negocio y tu Instagram. Te respondemos en el día.</p><span class="chip">Respuesta en el día</span></div></div>
-          <div class="step rv"><b>3</b><div><div class="h">Arrancamos esa semana</div><p class="d">Edit: recibes tu login y grabas. Premium: fijamos el rodaje.</p><span class="chip">Entrega en 5 días hábiles</span></div></div>
+          <div class="step rv"><b>3</b><div><div class="h">Arrancamos esa semana</div><p class="d">Edit: recibes tu login y grabas. Premium: fijamos el rodaje trimestral.</p><span class="chip">Entrega en 5 días hábiles</span></div></div>
         </div>
       </div>
       <div class="cta rv">
@@ -592,8 +599,8 @@
 </main>
 
 <div class="mbar">
-  <a class="btn btn-wa" href="https://wa.me/34686096702?text=Hola%2C%20quiero%20una%20de%20las%205%20plazas%20de%20Edit%20(440%20%E2%82%AC%2C%204%20reels%20%2B%202%20carruseles)" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Conseguir una de las 5 plazas de Edit</a>
-  <a class="btn btn-ghost" href="https://wa.me/34686096702?text=Hola%2C%20quiero%20hablar%20sobre%20el%20servicio%20Premium%20de%20Scrollers" target="_blank" rel="noopener">Hablar sobre Premium</a>
+  <a class="btn btn-wa" href="https://wa.me/34686096702?text=Hola%2C%20quiero%20una%20de%20las%205%20plazas%20de%20Edit%20(440%20%E2%82%AC%2C%204%20reels%20%2B%202%20carruseles)" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Quiero Edit · 5 plazas <span class="tap">👆</span></a>
+  <a class="btn btn-wa sec" href="https://wa.me/34686096702?text=Hola%2C%20estoy%20interesado%20en%20contratar%20el%20servicio%20de%20edici%C3%B3n%20avanzado%20(Premium)%20de%20Scrollers" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Quiero Premium <span class="tap">👆</span></a>
 </div>
 <footer class="wrap">
   <span>Scrollers · We Stop The Scroll</span>
